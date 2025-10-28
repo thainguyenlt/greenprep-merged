@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GreenPrep - Hệ thống thi thử Tiếng Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#"><img src="hinh/header.jpg" alt="GreenPrep" class="logo-img"></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#about">Về GreenPrep</a></li>
+          <li><a href="#courses">Khóa học</a></li>
+          <li><a href="#quiz-section">Bài tập</a></li>
+          <li><a href="#testimonials">Học viên</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary cta" id="openModalBtn">Đăng ký ngay</a>
+
+      <!-- MENU BUTTON -->
+      <div class="nav-menu-wrapper">
+        <button class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+        <ul id="authMenu" class="auth-menu hidden">
+          <li><button id="btnLogin" class="auth-btn">Đăng nhập</button></li>
+          <li><button id="btnRegister" class="auth-btn">Đăng ký</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main>
+    <!-- SLIDER / HERO -->
+    <section class="hero-slider">
+      <div class="slider" id="mainSlider">
+        <div class="slide active"><img src="hinh/header.jpg" alt=""></div>
+        <div class="slide"><img src="hinh/mota.jpg" alt=""></div>
+        <div class="slide"><img src="hinh/luyenthi.jpg" alt=""></div>
+      </div>
+      <button class="slide-nav prev" id="prevSlide" aria-label="Trước">‹</button>
+      <button class="slide-nav next" id="nextSlide" aria-label="Tiếp">›</button>
+    </section>
+
+    <!-- Về GreenPrep -->
+    <section class="section container" id="about" style="margin-top: 60px;">
+      <h2 class="section-title">Về GreenPrep</h2>
+      <div class="hero-content-wrap">
+        <div class="hero-text">
+          <h1>GreenPrep - Nền tảng thi thử Tiếng Anh</h1>
+          <p>Kiểm tra năng lực, luyện đề, và nhận lộ trình cải thiện band điểm nhanh chóng.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="openModalBtn2">Đăng ký ngay</a>
+            <a class="btn btn-ghost" href="#contact">Nhận tư vấn miễn phí</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="hinh/mota.jpg" alt="Mô tả">
+        </div>
+      </div>
+    </section>
+
+    <!-- KHÓA HỌC -->
+    <section id="courses" class="section container">
+      <h2 class="section-title">Khóa luyện nổi bật</h2>
+      <div class="courses-grid">
+        <div class="course-card">
+          <img src="hinh/12buoi.jpg" alt="12 buoi" />
+          <h4>IELTS Foundation - 12 buổi</h4>
+          <p>Xây dựng nền tảng ngữ pháp và từ vựng cần thiết.</p>
+          <button class="btn btn-outline openModalCourse" data-course="IELTS Foundation - 12 buổi">Đăng ký</button>
+        </div>
+        <div class="course-card">
+          <img src="hinh/10buoi.jpg" alt="10 buoi" />
+          <h4>TOEIC Practice - 10 buổi</h4>
+          <p>Rèn luyện kỹ năng làm bài nghe & đọc.</p>
+          <button class="btn btn-outline openModalCourse" data-course="TOEIC Practice - 10 buổi">Đăng ký</button>
+        </div>
+        <div class="course-card">
+          <img src="hinh/8buoi.jpg" alt="8 buoi" />
+          <h4>Mock Test 6.5+ - 8 buổi</h4>
+          <p>Thi thử full test, chấm điểm & feedback chi tiết.</p>
+          <button class="btn btn-outline openModalCourse" data-course="Mock Test 6.5+ - 8 buổi">Đăng ký</button>
+        </div>
+      </div>
+    </section>
+
+   <!-- QUIZ SECTION -->
+<section id="quiz-section" class="section container" style="margin-top: 60px; padding: 40px 0;">
+  <h2 class="section-title">Làm bài tập kiểm tra kỹ năng 🎯 </h2>
+  <p style="text-align:center; max-width:600px; margin:0 auto 20px;">
+    Chọn câu trả lời đúng cho từng câu hỏi bên dưới. Hệ thống sẽ tự động tính điểm sau khi bạn hoàn thành.
+  </p>
+
+ <!-- Nút chuyển sang trang bài kiểm tra -->
+<div style="text-align:center; margin-bottom: 30px;">
+  <a href="http://localhost/merged_project_final/logic/exercise_HTML-main/dashboard.html" 
+     class="btn btn-primary" 
+     style="padding: 12px 24px; font-size: 1.1rem;" 
+     target="_blank">
+    <i class="fa-solid fa-pen-to-square" style="margin-right:8px;"></i> Làm bài kiểm tra ngay
+  </a>
+</div>
+
+  <div id="quiz-root"></div>
+</section>
+
+    <section class="section practice container">
+      <h2 class="section-title">Luyện thi</h2>
+      <div class="practice-grid">
+        <div class="practice-thumb"><img src="hinh/luyenthi.jpg" alt="Luyện thi"></div>
+        <div class="practice-info">
+          <h3>Luyện đề theo lộ trình</h3>
+          <p>Hệ thống đề sát với format thi thật, cập nhật liên tục, phân tích sai sót và đưa ra bài tập cải thiện.</p>
+          <a class="btn btn-primary openModalCourse" data-course="Lộ trình luyện đề">Bắt đầu luyện</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Học viên tiêu biểu -->
+    <section id="testimonials" class="section container">
+      <h2 class="section-title">Học viên tiêu biểu</h2>
+      <div class="students-row">
+        <div class="student">
+          <img src="hinh/minhanh.jpg" alt="Minh Anh">
+          <h4>Minh Anh</h4>
+          <p>"Giao diện dễ dùng, kết quả rất chi tiết!"</p>
+        </div>
+        <div class="student">
+          <img src="hinh/quochuy.jpg" alt="Quốc Huy">
+          <h4>Quốc Huy</h4>
+          <p>"GreenPrep giúp mình luyện thi hiệu quả hơn rất nhiều."</p>
+        </div>
+        <div class="student">
+          <img src="hinh/ngoctram.jpg" alt="Ngọc Trâm">
+          <h4>Ngọc Trâm</h4>
+          <p>"Mình đạt 7.0 IELTS sau 3 tháng luyện thi."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="contact" class="section cta-section">
+      <div class="container cta-box">
+        <h3>Đăng ký nhận đề thi thử</h3>
+        <p>Nhập email để nhận đề thi mới nhất và lộ trình phù hợp.</p>
+        <form id="leadForm" class="lead-form">
+          <input type="text" name="name" placeholder="Họ tên" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <button class="btn btn-primary" type="submit">Gửi</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal đăng ký -->
+  <div class="modal" id="signupModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      <h3>Đăng ký khóa học</h3>
+      <form id="signupForm" action="submit_form.php" method="POST">
+        <label>Họ tên<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Số điện thoại<input type="tel" name="phone" required></label>
+        <label>Khóa học
+          <select name="course">
+            <option>IELTS Foundation - 12 buổi</option>
+            <option>TOEIC Practice - 10 buổi</option>
+            <option>Mock Test 6.5+ - 8 buổi</option>
+            <option>Khác</option>
+          </select>
+        </label>
+        <input type="hidden" name="source" value="modal">
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Gửi đăng ký</button>
+          <button type="button" class="btn btn-ghost" id="modalCancel">Huỷ</button>
+        </div>
+      </form>
+      <div id="modalMsg" class="modal-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  
+  <!-- LOGIN / REGISTER MODAL -->
+  <div id="auth-modal" class="auth-modal hidden">
+    <div class="auth-modal__overlay"></div>
+    <div class="auth-modal__content">
+      <button class="auth-modal__close">&times;</button>
+      <div class="auth-modal__tabs">
+        <button id="tab-login" class="auth-modal__tab active">Đăng nhập</button>
+        <button id="tab-register" class="auth-modal__tab">Đăng ký</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="login-form" class="auth-form">
+        <div class="auth-form__group">
+          <label for="username">Email hoặc tên đăng nhập</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="auth-form__group">
+          <label for="password">Mật khẩu</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="button--primary">Đăng nhập</button>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="register-form" class="auth-form" style="display:none;">
+        <div class="auth-form__group">
+          <label for="reg-username">Tên đăng nhập</label>
+          <input type="text" id="reg-username" required>
+        </div>
+        <div class="auth-form__group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required>
+        </div>
+        <div class="auth-form__group">
+          <label for="reg-password">Mật khẩu</label>
+          <input type="password" id="reg-password" required>
+        </div>
+        <button type="submit" class="button--primary">Đăng ký</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-left">
+        <img src="hinh/header.jpg" alt="logo" class="footer-logo">
+        <p class="copyright">© <span id="year"></span> GreenPrep</p>
+        <h4>Nguyễn Lê Thành Thái</h4>
+        <p><i class="fa-solid fa-phone"></i> 0905741371</p>
+        <p><i class="fa-solid fa-envelope"></i> thainltgcd201625@fpt.edu.vn</p>
+        <p><a href="https://www.facebook.com/thai.nguyen.116359?locale=vi_VN" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a></p>
+      </div>
+      <div class="footer-mid">
+        <h5>Danh sách khóa học</h5>
+        <ul>
+          <li>Khoá Basic</li>
+          <li>Khoá Giao tiếp cơ bản</li>
+          <li>Khoá Pre IELTS</li>
+          <li>Khoá IELTS 5.5 - 6.5+</li>
+        </ul>
+      </div>
+      <div class="footer-right">
+        <h5>Về GreenPrep</h5>
+        <ul>
+          <li>Câu chuyện thương hiệu</li>
+          <li>Đội ngũ giảng viên</li>
+          <li>Blog học tiếng Anh</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+   <script>
+    // ===== Toggle menu & modal =====
+    const navToggle = document.getElementById('navToggle');
+    const authMenu = document.getElementById('authMenu');
+    const loginBtn = document.getElementById('btnLogin');
+    const registerBtn = document.getElementById('btnRegister');
+    const authModal = document.getElementById('auth-modal');
+    const closeAuthModal = document.querySelector('.auth-modal__close');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    navToggle.addEventListener('click', () => {
+      authMenu.classList.toggle('hidden');
+    });
+
+    // mở login
+    loginBtn.addEventListener('click', () => {
+      authModal.classList.remove('hidden');
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+    });
+
+    // mở register
+    registerBtn.addEventListener('click', () => {
+      authModal.classList.remove('hidden');
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      registerForm.style.display = 'block';
+      loginForm.style.display = 'none';
+    });
+
+    closeAuthModal.addEventListener('click', () => authModal.classList.add('hidden'));
+    document.querySelector('.auth-modal__overlay').addEventListener('click', () => authModal.classList.add('hidden'));
+
+    // ====== ĐĂNG KÝ NGƯỜI DÙNG ======
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+
+      if (!username || !email || !password) return alert("Vui lòng nhập đầy đủ thông tin!");
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      if (users.find(u => u.email === email)) {
+        alert("Email đã được đăng ký!");
+        return;
+      }
+
+      users.push({ username, email, password });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert("Đăng ký thành công! Hãy đăng nhập để tiếp tục.");
+      registerForm.reset();
+      tabLogin.click();
+    });
+
+    // ====== ĐĂNG NHẬP ======
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+
+      const user = users.find(u =>
+        (u.email === username || u.username === username) && u.password === password
+      );
+
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        alert("Đăng nhập thành công!");
+        window.location.href = "user.html";
+      } else {
+        alert("Sai thông tin đăng nhập!");
+      }
+    });
+  </script>
+  <style>
+    /* Menu nhỏ khi bấm ☰ */
+    .nav-menu-wrapper { position: relative; }
+    .auth-menu {
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background: white;
+      border-radius: 8px;
+      list-style: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding: 10px 0;
+      width: 140px;
+      z-index: 100;
+    }
+    .auth-menu.hidden { display: none; }
+    .auth-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .auth-btn:hover {
+      background-color: #f3f3f3;
+    }
+    /* Modal login/register */
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .auth-modal.hidden { display: none; }
+    .auth-modal__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .auth-modal__content {
+      position: relative;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 350px;
+      z-index: 1000;
+    }
+    .auth-modal__close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .auth-modal__tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .auth-modal__tab {
+      background: none;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .auth-modal__tab.active {
+      border-bottom: 2px solid #007bff;
+    }
+    .auth-form__group {
+      margin-bottom: 15px;
+    }
+    .auth-form__group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .auth-form__group input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .button--primary {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+
+
+  <script src="script.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/quiz-runner.js"></script>
+  <script src="js/merged-search.js"></script>
+</body>
+</html>
